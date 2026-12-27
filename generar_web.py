@@ -85,6 +85,7 @@ def pagina(titulo, desc, url, css, inicio, cuerpo):
     return f"""<!doctype html>
 <html lang="es">
 <head>
+<meta name="google-site-verification" content="dcf3Dmb3SL_VvcMngaxdzKjgDhSdVAZfiJXdQJgBRbY" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo)}</title>
