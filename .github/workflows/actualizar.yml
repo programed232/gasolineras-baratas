@@ -1,0 +1,52 @@
+name: Actualizar web
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: actualizar-web
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Generar la web
+        run: python generar_web.py
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Guardar docs/ en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Precios actualizados"
+            git pull --rebase
+            git push
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+      - id: publicar
+        uses: actions/deploy-pages@v4
