@@ -32,6 +32,7 @@ jobs:
         run: python generar_web.py
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          API_URL: ${{ vars.API_URL }}
 
       - name: Guardar docs/ en el repositorio
         run: |
