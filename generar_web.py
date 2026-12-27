@@ -86,6 +86,7 @@ def pagina(titulo, desc, url, css, inicio, cuerpo):
 <html lang="es">
 <head>
 <meta name="google-site-verification" content="dcf3Dmb3SL_VvcMngaxdzKjgDhSdVAZfiJXdQJgBRbY" />
+<meta name="monetag" content="2ce21981c4021bce7dd96175b07925be">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo)}</title>
