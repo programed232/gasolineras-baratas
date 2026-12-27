@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://programed232.github.io/gasolineras-baratas/sitemap.xml

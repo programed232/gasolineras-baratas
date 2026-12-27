@@ -1,0 +1,11 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#14213d;background:#fff}
+header{background:#14213d;padding:14px 16px}header a{color:#ffd60a;font-weight:800;text-decoration:none}
+main{max-width:960px;margin:auto;padding:16px}h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}
+.ahorro{background:#ffd60a;padding:16px;border-radius:6px}
+.tabla{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:10px 8px;border-bottom:1px solid #dde1ea;text-align:left;vertical-align:top}
+.p{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+button,input{font:inherit;padding:10px 14px;border:2px solid #14213d;border-radius:6px;background:#fff;color:inherit}
+input{width:100%}ul{columns:14rem;padding-left:18px}a{color:#1d4ed8}
+.anuncio{margin:20px 0}footer{font-size:.85rem;color:#555;margin-top:32px}
