@@ -93,7 +93,7 @@ def pagina(titulo, desc, url, css, inicio, cuerpo):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(url)}">
 <link rel="stylesheet" href="{css}">
-<!-- AdSense: pega aquí tu script de verificación -->
+<script>(function(s){{s.dataset.zone='12584471',s.src='https://nap5k.com/tag.min.js'}})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </head>
 <body>
 <header><a href="{inicio}">Gasolineras baratas en España</a></header>
