@@ -24,7 +24,8 @@ BASE = url_base()
 
 def descargar():
     errores = []
-    for url in APIS * 3:
+    propia = os.environ.get("API_URL", "").strip()  # intermediario (Worker)
+    for url in ([propia] if propia else []) * 3 + APIS:
         try:
             pet = urllib.request.Request(url, headers={"Accept": "application/json",
                                                        "User-Agent": "Mozilla/5.0"})
