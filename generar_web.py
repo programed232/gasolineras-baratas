@@ -72,14 +72,18 @@ def escribir(ruta, texto):
 CSS = """*{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#14213d;background:#fff}
 header{background:#14213d;padding:14px 16px}header a{color:#ffd60a;font-weight:800;text-decoration:none}
-main{max-width:960px;margin:auto;padding:16px}h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}
-.ahorro{background:#ffd60a;padding:16px;border-radius:6px}
+main{max-width:960px;margin:auto;padding:16px}
+@media(min-width:1100px){main{padding-right:340px}}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}
+h2{margin-top:28px;font-size:1.3rem}
+.ahorro{background:#ffd60a;padding:16px;border-radius:6px;margin-bottom:16px}
 .tabla{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}
 th,td{padding:10px 8px;border-bottom:1px solid #dde1ea;text-align:left;vertical-align:top}
 .p{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
 button,input{font:inherit;padding:10px 14px;border:2px solid #14213d;border-radius:6px;background:#fff;color:inherit}
 input{width:100%}ul{columns:14rem;padding-left:18px}a{color:#1d4ed8}
 .anuncio{margin:20px 0}footer{font-size:.85rem;color:#555;margin-top:32px}"""
+
 
 def pagina(titulo, desc, url, css, inicio, cuerpo):
     return f"""<!doctype html>
@@ -153,10 +157,38 @@ def pagina_municipio(m, vecinos, fecha):
 def pagina_indice(munis, fecha):
     datos = json.dumps([[m["municipio"], m["provincia"], m["archivo"]] for m in munis],
                        ensure_ascii=False).replace("<", "\\u003c")
+    
+    # Enlaces directos a capitales de provincia (donde municipio == provincia)
+    capitales = [m for m in munis if slug(m["municipio"]) == slug(m["provincia"]) or "madrid" in slug(m["municipio"]) or "barcelona" in slug(m["municipio"]) or "valencia" in slug(m["municipio"]) or "sevilla" in slug(m["municipio"])]
+    enlaces_cap = "".join(f'<li><a href="municipio/{m["archivo"]}">{esc(m["municipio"])}</a></li>' for m in sorted(capitales, key=lambda x: slug(x["municipio"])))
+
+    # Top 10 gasolineras más baratas de España hoy en Gasóleo A
+    todas = []
+    for m in munis:
+        for e in m["est"]:
+            if e["goa"] and e["goa"] > 0.8:
+                todas.append((e["goa"], e["g95"], e["rotulo"], m["municipio"], m["provincia"], m["archivo"]))
+    todas.sort(key=lambda x: x[0])
+    filas_top = "".join(
+        f'<tr><td><a href="municipio/{t[5]}"><b>{esc(t[3])}</b> ({esc(t[4])})</a><br>{esc(t[2])}</td>'
+        f'<td class="p">{euros(t[0])}</td><td class="p">{euros(t[1])}</td></tr>'
+        for t in todas[:10]
+    )
+
     cuerpo = f"""<h1>Encuentra la gasolinera más barata de tu municipio</h1>
 <p>Precios actualizados: {esc(fecha)}. {len(munis)} municipios.</p>
 <input id="q" type="search" placeholder="Escribe un municipio o provincia" aria-label="Buscar">
 <ul id="r"></ul>
+
+<h2>Gasolineras más baratas hoy en España (Top 10 Diésel)</h2>
+<div class="tabla"><table>
+<thead><tr><th>Municipio / Estación</th><th>Gasóleo A</th><th>Gasolina 95</th></tr></thead>
+<tbody>{filas_top}</tbody>
+</table></div>
+
+<h2>Precios por capital de provincia</h2>
+<ul>{enlaces_cap}</ul>
+
 <script>
 const D={datos};
 const n=t=>t.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
@@ -171,6 +203,7 @@ if(!r.children.length)r.textContent="No hay resultados. Prueba con otro nombre."
     return pagina("Gasolineras más baratas hoy en España por municipio",
                   "Compara el precio de la gasolina y el gasóleo en tu municipio. Datos oficiales diarios.",
                   f"{BASE}/", "estilo.css", "index.html", cuerpo)
+
 
 def main():
     datos = descargar()
